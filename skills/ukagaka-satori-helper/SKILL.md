@@ -13,8 +13,8 @@ references\   引く。syntax.md 以外は丸読みせず、目次を見て必�
   dialogue.md           利用者への提案・説明・依頼・報告
   talk.md               トークを書く手順と、触り反応の扱い
   patterns.md           データを持つ・並べる・設定を外に出す型
-  ui_architecture.md    専用画面の型。どこに表示を置くか
-  display.md            バルーンの中の書き方
+  ui_architecture.md    見せて操作させるものの型。バルーンとシェルのどちらに置くか
+  display.md            バルーンに出すと決めたものの書き方
   internals.md          里々が黙ってやっていること（症状別の逆引きもここ）
   testing.md            確かめ方
 
@@ -64,7 +64,7 @@ SSP    その文字列が何を意味するかを決め、実行する
 ここから6つが決まる。**個別の機能を調べる前に、これで切り分ける。**
 
 1. **辞書に書けるのは文字列までである。** 出したものがどう見えるか、どう鳴るか、いつ起きるかは SSP が決める。辞書が正しくても、意図したとおりになるとは限らない。
-2. **SSP が持つ情報は、辞書からは読めない。** 問い合わせて答えを受け取る形でしか手に入らず、返るのは SSP が動いているときだけ。
+2. **SSP が持つ情報は、辞書の変数のようには読めない。** 問い合わせ（`（get_property,…）` など）で答えを受け取る形でしか手に入らず、返るのは SSP が動いているときだけ。
 3. **さくらスクリプトの仕様は、里々の仕様ではない。** 「里々で書けるか」と「SSP が解釈するか」は別の問いで、版の変化も連動しない。
 4. **確かめられるのは、里々が返した文字列までである。** SSP で何を起こすかは実行環境でしか分からない。**確かめた範囲を超えて「動いた」と報告しない。**
 5. **辞書は自分から動き出せない。** イベントが来たときだけ動く。常時監視は成立しない。
@@ -111,7 +111,9 @@ SSP    その文字列が何を意味するかを決め、実行する
 | **作れるかの相談・可否判断** | `capabilities.md` で可否と境界を切り分け、できない部分は同じ場で代案を添えて答える（`dialogue.md`）。作れないものの細部を聞き出しても無駄になるため |
 | **原因調査・バグ修正** | `internals.md` の逆引きや `satori_dic.ps1` / `testing.md` で原因と利用箇所（`find`）を特定してから直し、検証を通す |
 | **トーク・セリフの追加** | `syntax.md` を読み、既存辞書の構成・口調・題材を掴んでから `talk.md` の手順で別辞書へ書き、`satori_lint.ps1` を通す |
-| **機能・専用画面の新規作成** | `capabilities.md` で可否確認 → 既存辞書（口調・構成）を見てから `dialogue.md` に沿って形の案を提示（答えを持たない相手に細部の判断を投げず、却下後に読まないため）→ `syntax.md` と下の逆引きで設計・実装（調整値は `＠` で先頭に置く → `patterns.md`）→ `testing.md` で全検証 → 報告 |
+| **機能・専用画面の新規作成**（一覧・メニュー・ボタン・ステータスなど見せて操作させるものを含む） | `capabilities.md` で可否確認 → 既存辞書（口調・構成）を見る → 置き場を選ぶ（下記）→ `dialogue.md` に沿って、置き場を含めた形の案を提示（答えを持たない相手に細部の判断を投げず、却下後に読まないため）→ `syntax.md` と下の逆引きで設計・実装（調整値は `＠` で先頭に置く → `patterns.md`）→ `testing.md` で全検証 → 報告 |
+
+置き場を選ぶ: 見せて操作させるもの（トークの流れで返事を選ばせる選択肢は除く）は、案を出す前に `ui_architecture.md` で、バルーン・シェル・その組み合わせ（「両方を使う」）から選ぶ。置き場で用意するものと崩れ方が変わり、案そのものが変わるため。利用者が置き場を指定していなければ、バルーンでもシェルでも成り立つものは、バルーンに置く形とシェルに置く形（組み合わせが向くならその形も）を、それぞれに要る絵（何の絵が何枚か）を書き添えて並べ、1回で示す。絵を用意できるかは利用者しか知らないため。
 
 ---
 
@@ -122,9 +124,10 @@ SSP    その文字列が何を意味するかを決め、実行する
 | やりたいこと・起きた症状 | 最初に引くファイル |
 |---|---|
 | 里々で作れるか判断したい、できる範囲・限界を知りたい | `capabilities.md` |
-| 通常会話と違う画面（ミニゲーム、ステータス画面、専用メニュー）、絵を動かす、掴ませる | `ui_architecture.md` |
+| 一覧・メニュー・ボタン・ステータス画面・ミニゲームなど見せて操作させるもの（トークの流れで返事を選ばせる選択肢は除く → `syntax_ref.md`「選択肢」。バルーンとシェルのどちらに置くか）、絵を動かす、ウィンドウを掴んで動かさせる | `ui_architecture.md` |
 | 複数のデータを持って並べる（一覧・メニュー・図鑑）、件数が増える記録、調整値の設定化 | `patterns.md` |
-| バルーンに文字・画像・枠・表を並べる、消して描き直す（`\C`・`\b[-1]`）、割り込ませないトーク | `display.md` |
+| バルーンに出すと決めたものの書き方：文字・画像・枠・表を並べる、消して描き直す（`\C`・`\b[-1]`）、割り込ませないトーク | `display.md` |
+| シェルに出すと決めたものの組み立て：サーフェスの切り替え、当たり判定のクリックの受け方、文字画像・数字の出し方 | `ui_architecture.md`「2つの類型」「シェルに出す」、数字は `capabilities.md`「描画」（`surfaces.txt` の記法は仕様を引く） |
 | トークやセリフを書き足したい、触り反応を頼まれた | `talk.md` |
 | 書いた覚えのない動きをする、書いたのに動かない、内蔵処理（なで・戻し等）を変えたい | `internals.md` |
 | 利用者への提案・用語選び・確認依頼・報告のしかた | `dialogue.md` |
@@ -155,12 +158,14 @@ SSP    その文字列が何を意味するかを決め、実行する
 |---|---|
 | 全体の案内 | `https://ukatech.shillest.net/ukadoc-spec/llms.txt` |
 | さくらスクリプト | `https://ukatech.shillest.net/ukadoc-spec/list/sakura-script/index.md` |
+| SSP が内蔵する SAORI（`internal_*`） | `https://ukatech.shillest.net/ukadoc-spec/spec/saori-ex/index.md` |
 | SHIORI イベント | `https://ukatech.shillest.net/ukadoc-spec/list/shiori-event/index.md` |
 | SHIORI リソース | `https://ukatech.shillest.net/ukadoc-spec/list/shiori-resource/index.md` |
 | プロパティシステム | `https://ukatech.shillest.net/ukadoc-spec/list/propertysystem/index.md` |
 | ゴーストの `descript.txt` | `https://ukatech.shillest.net/ukadoc-spec/descript/ghost/index.md` |
 | シェルの `descript.txt` | `https://ukatech.shillest.net/ukadoc-spec/descript/shell/index.md` |
 | `surfaces.txt` | `https://ukatech.shillest.net/ukadoc-spec/descript/shell-surfaces/index.md` |
+| シェルの作り方、着せ替えの設定 | `https://ukatech.shillest.net/ukadoc-spec/dev/shell.md` `https://ukatech.shillest.net/ukadoc-spec/dev/bind.md` |
 | バルーンの `descript.txt` | `https://ukatech.shillest.net/ukadoc-spec/descript/balloon/index.md` |
 
 **里々の仕様書** ── 里々の関数と変数
@@ -171,10 +176,12 @@ SSP    その文字列が何を意味するかを決め、実行する
 | 内蔵関数（`set` `when` など） | `https://ukatech.shillest.net/satori-docs/functions/index.md` |
 | ssu の関数（`calc` `substr` など） | `https://ukatech.shillest.net/satori-docs/ssu/index.md` |
 | システム変数・組み込み名 | `https://ukatech.shillest.net/satori-docs/system/index.md` |
+| SAORI の呼び出し（戻り値の受け方、内蔵 SAORI の版と非同期） | `https://ukatech.shillest.net/satori-docs/other/saori.md` |
 | エラーメッセージ | `https://ukatech.shillest.net/satori-docs/other/error-messages.md` |
 | ACP 版（`Mc1XX`）との違い | `https://ukatech.shillest.net/satori-docs/other/unicode-changes.md` |
 
 - どれも1項目1ファイルの Markdown。`index.md` は分類一覧で、相対リンクを辿って項目ファイルを開く
-- **ファイル名からは引けない**（`\![execute,filewatch]` → `bang-execute-filewatch.md`）。一覧に並ぶタグ名・関数名で探す。里々の関数は `functions/` と `ssu/` の2か所に分かれる
+- **UKADOC のさくらスクリプトは、ファイル名からは引けない**（`\![execute,filewatch]` → `bang-execute-filewatch.md`）。一覧に並ぶタグ名で探す
+- 里々の仕様書は、英字の関数はファイル名が関数名（`functions/set.md` `ssu/calc.md`）。日本語名の関数（`単語の追加` → `add-word.md` など）は一覧から辿る。`functions/`（内蔵関数）と `ssu/` の2か所に分かれ、取り違えると 404 になる（`lsimg` `mkdir` `calc` `substr` などは `ssu/`）。どちらか分からなければ両方の一覧を見る
 - **里々の仕様書は新しい Unicode 版（`Mc2XX`）のもの**。古い `satori.dll` では動かない関数もあるためテスターで確かめる（→ `dialogue.md`「satori.dll が古くて動かないとき」）
 - 開けなければ「全体の案内」から辿り直すか Web 検索する（`site:ukatech.shillest.net` や `里々 <関数名>`）。そこで止まらない
