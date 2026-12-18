@@ -6,7 +6,7 @@ description: 里々（さとり / Satori SHIORI）で動く伺か（ukagaka）�
 ## 入っているもの
 
 ```
-references\   引く。syntax.md 以外は丸読みせず、目次を見て必要な節の行範囲だけ読む
+references\   引く。目次に行範囲 (L開始-終了) があるファイルは丸読みせず、必要な節の行範囲だけ読む
   syntax.md             里々の記法コア。辞書に触るなら通読する
   syntax_ref.md         関数・変数・壊れやすい細部の事典。必要な節だけ引く
   capabilities.md       作れるかどうかを判断する
@@ -88,7 +88,7 @@ SSP    その文字列が何を意味するかを決め、実行する
 ## ghost\master の下は、すべて作業対象
 
 - サブフォルダの `dic*.txt` も `＄辞書フォルダ` で読まれ、検査もサブフォルダまで走る。退避やコピーを `ghost\master` の中に置かない
-- `satori.dll` の差し替え等で控えを取るときは `ghost\master_backup` のように `master` の外へ置く（→ `dialogue.md`「satori.dll が古くて動かないとき」）
+- `satori.dll` の差し替え等で控えを取るときは `ghost\master_backup` のように `master` の外へ置く（→ `testing.md`「satori.dll が古くて動かないとき」）
 
 ---
 
@@ -183,5 +183,5 @@ SSP    その文字列が何を意味するかを決め、実行する
 - どれも1項目1ファイルの Markdown。`index.md` は分類一覧で、相対リンクを辿って項目ファイルを開く
 - **UKADOC のさくらスクリプトは、ファイル名からは引けない**（`\![execute,filewatch]` → `bang-execute-filewatch.md`）。一覧に並ぶタグ名で探す
 - 里々の仕様書は、英字の関数はファイル名が関数名（`functions/set.md` `ssu/calc.md`）。日本語名の関数（`単語の追加` → `add-word.md` など）は一覧から辿る。`functions/`（内蔵関数）と `ssu/` の2か所に分かれ、取り違えると 404 になる（`lsimg` `mkdir` `calc` `substr` などは `ssu/`）。どちらか分からなければ両方の一覧を見る
-- **里々の仕様書は新しい Unicode 版（`Mc2XX`）のもの**。古い `satori.dll` では動かない関数もあるためテスターで確かめる（→ `dialogue.md`「satori.dll が古くて動かないとき」）
+- **里々の仕様書は新しい Unicode 版（`Mc2XX`）のもの**。古い `satori.dll` では動かない関数もあるためテスターで確かめる（→ `testing.md`「satori.dll が古くて動かないとき」）
 - 開けなければ「全体の案内」から辿り直すか Web 検索する（`site:ukatech.shillest.net` や `里々 <関数名>`）。そこで止まらない
